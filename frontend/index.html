@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Nifty Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Nifty Financial Dashboard</h1>
+
+    <button onclick="loadCompanies()">Load Companies</button>
+
+    <div id="companies"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nifty Financial Dashboard</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin:40px;
+            background:#f4f4f4;
+        }
+
+        h1{
+            color:#333;
+        }
+
+        table{
+            width:100%;
+            border-collapse: collapse;
+            background:white;
+        }
+
+        th, td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:left;
+        }
+
+        th{
+            background:#333;
+            color:white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Nifty Companies Dashboard</h1>
+
+    <table id="companyTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Company Name</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        </tbody>
+    </table>
+
+<script>
+
+async function loadCompanies(){
+
+    const response = await fetch("http://127.0.0.1:8000/companies");
+
+    const data = await response.json();
+
+    let tableBody = document.querySelector("#companyTable tbody");
+
+    data.forEach(company => {
+
+        let row = `
+            <tr>
+                <td>${company.id}</td>
+                <td>${company.company_name}</td>
+            </tr>
+        `;
+
+        tableBody.innerHTML += row;
+    });
+}
+
+loadCompanies();
+
+</script>
+
+</body>
+</html>
